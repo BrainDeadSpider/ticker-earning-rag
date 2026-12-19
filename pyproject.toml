@@ -1,0 +1,45 @@
+[project]
+name = "ticker"
+version = "1.0.0"
+description = "Earnings-call RAG analyst with verified citations and number grounding"
+requires-python = ">=3.10"
+dependencies = [
+  "pdfplumber>=0.11",
+  "pypdf>=4.0",
+  "numpy>=1.26",
+  "scikit-learn>=1.4",
+  "PyYAML>=6.0",
+  "rich>=13.0",
+]
+
+[project.optional-dependencies]
+llm = ["anthropic>=0.40", "openai>=1.40"]
+anthropic = ["anthropic>=0.40"]
+openai = ["openai>=1.40"]
+dense = ["sentence-transformers>=3.0"]
+dev = ["pytest>=8.0", "reportlab>=4.0"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+# Explicit mapping: `ticker` lives under src/, `evalkit` sits at the repo root
+# because it is meant to be liftable into another project as-is.
+[tool.setuptools]
+package-dir = {"ticker" = "src/ticker", "evalkit" = "evalkit"}
+packages = [
+  "ticker",
+  "ticker.agent",
+  "ticker.ingest",
+  "ticker.llm",
+  "ticker.retrieve",
+  "ticker.verify",
+  "evalkit",
+]
+
+[project.scripts]
+ticker = "ticker.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]

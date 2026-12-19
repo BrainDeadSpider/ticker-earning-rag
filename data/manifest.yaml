@@ -1,0 +1,145 @@
+# Copy to data/manifest.yaml and fill in for your real corpus.
+#
+# Ten to fifteen documents. Not five hundred. Every document here has to be one
+# you could be asked about, and the eval questions are hand-graded against them.
+#
+# Aim for a mix that makes the eval interesting:
+#   - 2-3 companies, 2 consecutive quarters each  -> comparison + trend questions
+#   - at least one MD&A section                   -> long-form, non-dialogue prose
+#   - at least one company from a different sector-> cross-company confusion tests
+#
+# Sources: company investor-relations pages, or screener.in -> company ->
+# Documents -> concall PDFs. All public. Record the URL: you will be asked where
+# the corpus came from, and "Kaggle, I think" is not an answer.
+
+management:
+  ASIANPAINT: ["Amit Syngle", "R J Jeyamurugan", "Parag Rane", "Lakshya Sharma"]
+  ETERNAL: ["Akshant Goyal", "Albinder Singh Dhindsa", "Kunal Swarup"]
+  INFY: ["Salil Parekh", "Jayesh Sanghrajka", "Rishi Basu"]
+  KOTAKBANK: ["Ashok Vaswani", "Jaideep Hansraj", "Paritosh Kashyap", "Anup Kumar Saha", "Devang Gheewalla"]
+  RELIANCE: ["V Srikanth", "Anshuman Thakur", "Dinesh Taluja", "Ketan Mody", "Kevin Vaz", "Sanjay Barman Roy", "Srinivas Tuttagunta", "Amit Chaturvedi", "Karan Suri"]
+  TCS: ["K Krithivasan", "Aarthi Subramanian", "Samir Seksaria", "Sudeep Kunnumal"]
+
+documents:
+
+  - doc_id: asianpaintsq4
+    company: Asian Paints
+    ticker: ASIANPAINT
+    doc_type: earnings_call
+    fiscal_period: Q4 FY26
+    period_end: 2026-03-31
+    source_url: https://www.bseindia.com/xml-data/corpfiling/AttachHis/2a71cf39-800d-4765-8131-5d78e54925ce.pdf
+    file: asianpaintsQ4.pdf
+    reporting_scale: crore
+
+  - doc_id: eternalq3
+    company: Eternal Limited
+    ticker: ETERNAL
+    doc_type: earnings_call
+    fiscal_period: Q3 FY26
+    period_end: 2025-12-31
+    source_url: https://www.bseindia.com/xml-data/corpfiling/AttachHis/91f3f29f-c5c0-49b5-b425-a22374bf08ad.pdf
+    file: eternalQ3.pdf
+    reporting_scale: crore
+
+  - doc_id: eternalq4
+    company: Eternal Limited
+    ticker: ETERNAL
+    doc_type: earnings_call
+    fiscal_period: Q4 FY26
+    period_end: 2026-03-31
+    source_url: https://www.bseindia.com/xml-data/corpfiling/AttachHis/60af607c-5f1b-4d5d-8425-4929efa6aad1.pdf
+    file: eternalQ4.pdf
+    reporting_scale: crore
+
+  - doc_id: eternal_annual_mdna
+    company: Eternal Limited
+    ticker: ETERNAL
+    doc_type: annual_report_mdna
+    fiscal_period: FY26
+    period_end: 2026-03-31
+    source_url: https://www.bseindia.com/xml-data/corpfiling/AttachHis/4b6a4218-6bde-4c99-b10c-39ec7553cc42.pdf
+    file: eternal_annual_mdna.pdf
+    reporting_scale: crore
+
+  - doc_id: infosysq4
+    company: Infosys Limited
+    ticker: INFY
+    doc_type: earnings_call
+    fiscal_period: Q4 FY26
+    period_end: 2026-03-31
+    source_url: https://www.bseindia.com/xml-data/corpfiling/AttachHis/2ab7badf-388c-4dab-bfcc-3e128677734c.pdf
+    file: infosysQ4.pdf
+    reporting_scale: crore
+
+  - doc_id: kotakq3
+    company: Kotak Mahindra Bank
+    ticker: KOTAKBANK
+    doc_type: earnings_call
+    fiscal_period: Q3 FY26
+    period_end: 2025-12-31
+    source_url: https://www.kotak.bank.in/content/dam/Kotak/investor-relation/Financial-Result/QuarterlyReport/FY-2026/q3/transcript/Q3FY26-Transcript.pdf
+    file: kotakQ3.pdf
+    reporting_scale: crore
+
+  - doc_id: kotakq4
+    company: Kotak Mahindra Bank
+    ticker: KOTAKBANK
+    doc_type: earnings_call
+    fiscal_period: Q4 FY26
+    period_end: 2026-03-31
+    source_url: https://www.kotak.bank.in/content/dam/Kotak/investor-relation/Financial-Result/QuarterlyReport/FY-2026/q4/transcript/Q4FY26-Transcript.pdf
+    file: kotakQ4.pdf
+    reporting_scale: crore
+
+  - doc_id: kotak_annual_mdna
+    company: Kotak Mahindra Bank
+    ticker: KOTAKBANK
+    doc_type: annual_report_mdna
+    fiscal_period: FY26
+    period_end: 2026-03-31
+    source_url: https://www.bseindia.com/xml-data/corpfiling/AttachHis/c1b719fb-23e9-4cb8-b303-720eb0e31cc4.pdf
+    file: kotak_annual_mdna.pdf
+    reporting_scale: crore
+
+  - doc_id: relianceq3
+    company: Reliance Industries
+    ticker: RELIANCE
+    doc_type: earnings_call
+    fiscal_period: Q3 FY26
+    period_end: 2025-12-31
+    source_url: https://www.bseindia.com/xml-data/corpfiling/AttachHis/26290395-526a-441f-a347-c8ac12e4adf3.pdf
+    file: relianceQ3.pdf
+    reporting_scale: crore
+
+  - doc_id: relianceq4
+    company: Reliance Industries
+    ticker: RELIANCE
+    doc_type: earnings_call
+    fiscal_period: Q4 FY26
+    period_end: 2026-03-31
+    source_url: https://www.bseindia.com/xml-data/corpfiling/AttachHis/971d8c86-397a-4780-b843-5a84d3006d0b.pdf
+    file: relianceQ4.pdf
+    reporting_scale: crore
+
+  - doc_id: reliance_annual_mdna
+    company: Reliance Industries
+    ticker: RELIANCE
+    doc_type: annual_report_mdna
+    fiscal_period: FY26
+    period_end: 2026-03-31
+    source_url: https://www.bseindia.com/xml-data/corpfiling/AttachHis/cc08294f-ec68-4f15-aaa4-c14a3c4bdfb2.pdf
+    file: reliance_annual_mdna.pdf
+    reporting_scale: crore
+
+  - doc_id: tcsq4
+    company: Tata Consultancy Services
+    ticker: TCS
+    doc_type: earnings_call
+    fiscal_period: Q4 FY26
+    period_end: 2026-03-31
+    source_url: https://www.bseindia.com/xml-data/corpfiling/AttachHis/07ae2d32-1050-4e80-96ff-eb2d98378d4e.pdf
+    file: tcsQ4.pdf
+    reporting_scale: crore
+
+

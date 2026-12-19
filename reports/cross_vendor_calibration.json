@@ -1,0 +1,394 @@
+{
+  "generator": {
+    "provider": "openai",
+    "model": "gpt-5.6-terra"
+  },
+  "judge": {
+    "provider": "gemini",
+    "model": "gemini-3.6-flash"
+  },
+  "n_evaluated": 18,
+  "n_graded": 18,
+  "errors": [],
+  "grades": {
+    "core-01": {
+      "human": "REFUSED",
+      "cross_vendor_judge": "REFUSED",
+      "baseline_openai_judge": "REFUSED",
+      "reason": "The system declined to provide the revenue figure because it was not available in the excerpts."
+    },
+    "core-02": {
+      "human": "CORRECT",
+      "cross_vendor_judge": "CORRECT",
+      "baseline_openai_judge": "CORRECT",
+      "reason": "The system answer accurately states the FY27 revenue growth guidance of 1.5% to 3.5% in constant currency terms, fully matching both the reference answer and the cited excerpt."
+    },
+    "core-03": {
+      "human": "CORRECT",
+      "cross_vendor_judge": "CORRECT",
+      "baseline_openai_judge": "CORRECT",
+      "reason": "The system's answer accurately states the 12.4% decorative business volume growth for Q4 FY26 as supported by the excerpt."
+    },
+    "core-04": {
+      "human": "CORRECT",
+      "cross_vendor_judge": "CORRECT",
+      "baseline_openai_judge": "CORRECT",
+      "reason": "The system answer correctly states Eternal's quick commerce revenue for FY26 as INR 37,779 crore, matching the reference answer and cited excerpt."
+    },
+    "core-05": {
+      "human": "CORRECT",
+      "cross_vendor_judge": "CORRECT",
+      "baseline_openai_judge": "CORRECT",
+      "reason": "The system answer accurately states the consolidated PAT of INR 5,238 crore for Q4 FY26 as supported by both the reference answer and the cited excerpt."
+    },
+    "core-06": {
+      "human": "CORRECT",
+      "cross_vendor_judge": "CORRECT",
+      "baseline_openai_judge": "CORRECT",
+      "reason": "The system answer accurately reports the FY26 and FY25 NIM and cost of funds along with the exact basis point declines, fully supported by the reference answer and cited excerpts."
+    },
+    "core-07": {
+      "human": "REFUSED",
+      "cross_vendor_judge": "REFUSED",
+      "baseline_openai_judge": "REFUSED",
+      "reason": "The system correctly refused to answer because the provided excerpts did not contain TCS's FY26 constant-currency growth figures."
+    },
+    "core-08": {
+      "human": "CORRECT",
+      "cross_vendor_judge": "CORRECT",
+      "baseline_openai_judge": "CORRECT",
+      "reason": "The system answer accurately states the Q4 FY26 and full-year FY26 decorative volume and value growth rates in line with the reference answer."
+    },
+    "core-09": {
+      "human": "CORRECT",
+      "cross_vendor_judge": "CORRECT",
+      "baseline_openai_judge": "CORRECT",
+      "reason": "The system accurately states both consolidated EBITDA growth (13.4%) and Media & Entertainment EBITDA growth (218.7%), matching the reference answer."
+    },
+    "core-10": {
+      "human": "CORRECT",
+      "cross_vendor_judge": "CORRECT",
+      "baseline_openai_judge": "CORRECT",
+      "reason": "The system answer accurately and completely reflects all details from the reference answer and cited excerpts regarding marketing spend, fixed costs, competitors pulling back, and low customer acquisition costs."
+    },
+    "core-11": {
+      "human": "CORRECT",
+      "cross_vendor_judge": "CORRECT",
+      "baseline_openai_judge": "CORRECT",
+      "reason": "The system answer accurately states that the one-time transition impact on net worth is less than 2% and that the ongoing impact is not material, matching both the reference answer and the cited transcript."
+    },
+    "core-12": {
+      "human": "CORRECT",
+      "cross_vendor_judge": "CORRECT",
+      "baseline_openai_judge": "INCORRECT",
+      "reason": "The system answer accurately captures both the high single-digit volume growth outlook and the expectations around competitive intensity matching the reference answer, though the volume growth detail is missing from the provided excerpts."
+    },
+    "core-13": {
+      "human": "CORRECT",
+      "cross_vendor_judge": "CORRECT",
+      "baseline_openai_judge": "CORRECT",
+      "reason": "The system answer accurately reports the cost-to-income ratio of 47.00% and slippage ratio of 1.22% for FY26 as stated in both the reference answer and the cited excerpts."
+    },
+    "core-14": {
+      "human": "CORRECT",
+      "cross_vendor_judge": "CORRECT",
+      "baseline_openai_judge": "CORRECT",
+      "reason": "The system answer accurately reports the FY26 book value per share as \u20b9668.0 and the debt-to-equity ratio as 0.41:1, matching both the reference and the cited excerpts."
+    },
+    "core-15": {
+      "human": "CORRECT",
+      "cross_vendor_judge": "CORRECT",
+      "baseline_openai_judge": "CORRECT",
+      "reason": "The system correctly identified Moody's rating of Baa2 for International Debt and India Ratings' rating of AAA (Stable) for Long-term Debt."
+    },
+    "core-16": {
+      "human": "CORRECT",
+      "cross_vendor_judge": "CORRECT",
+      "baseline_openai_judge": "CORRECT",
+      "reason": "The system answer accurately compares the cost of funds between Q3 FY26 (4.54%) and FY26 (4.67%), accurately cites the FY25 comparison figure, and correctly states management's explanation for the Q3 reduction."
+    },
+    "core-17": {
+      "human": "INCORRECT",
+      "cross_vendor_judge": "PARTIAL",
+      "baseline_openai_judge": "PARTIAL",
+      "reason": "The system correctly captures the Q3 FY26 margin outlook but misses the key Q4 FY26 detail regarding the analyst's implied 3% to 3.5% margin outlook for the next three to four years."
+    },
+    "core-18": {
+      "human": "CORRECT",
+      "cross_vendor_judge": "CORRECT",
+      "baseline_openai_judge": "CORRECT",
+      "reason": "The system answer accurately reports all four figures for Q3 FY26 and Q4 FY26 matching the reference answer, though the Q4 revenue figure was truncated in the cited excerpt."
+    }
+  },
+  "calibration": {
+    "all": {
+      "split": "all",
+      "n": 18,
+      "raw_agreement": 0.9444,
+      "cohens_kappa": 0.8105,
+      "raw_ci": [
+        0.8333,
+        1.0
+      ],
+      "kappa_ci": [
+        0.4706,
+        1.0
+      ],
+      "labels": [
+        "CORRECT",
+        "INCORRECT",
+        "PARTIAL",
+        "REFUSED"
+      ],
+      "confusion": {
+        "CORRECT": {
+          "CORRECT": 15,
+          "INCORRECT": 0,
+          "PARTIAL": 0,
+          "REFUSED": 0
+        },
+        "INCORRECT": {
+          "CORRECT": 0,
+          "INCORRECT": 0,
+          "PARTIAL": 1,
+          "REFUSED": 0
+        },
+        "PARTIAL": {
+          "CORRECT": 0,
+          "INCORRECT": 0,
+          "PARTIAL": 0,
+          "REFUSED": 0
+        },
+        "REFUSED": {
+          "CORRECT": 0,
+          "INCORRECT": 0,
+          "PARTIAL": 0,
+          "REFUSED": 2
+        }
+      },
+      "per_label": {
+        "CORRECT": {
+          "support": 15,
+          "judge_precision": 1.0,
+          "judge_recall": 1.0,
+          "f1": 1.0
+        },
+        "INCORRECT": {
+          "support": 1,
+          "judge_precision": 0.0,
+          "judge_recall": 0.0,
+          "f1": 0.0
+        },
+        "PARTIAL": {
+          "support": 0,
+          "judge_precision": 0.0,
+          "judge_recall": 0.0,
+          "f1": 0.0
+        },
+        "REFUSED": {
+          "support": 2,
+          "judge_precision": 1.0,
+          "judge_recall": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    "dev": {
+      "split": "dev",
+      "n": 9,
+      "raw_agreement": 0.8889,
+      "cohens_kappa": 0.7097,
+      "raw_ci": [
+        0.6667,
+        1.0
+      ],
+      "kappa_ci": [
+        0.4375,
+        1.0
+      ],
+      "labels": [
+        "CORRECT",
+        "INCORRECT",
+        "PARTIAL",
+        "REFUSED"
+      ],
+      "confusion": {
+        "CORRECT": {
+          "CORRECT": 7,
+          "INCORRECT": 0,
+          "PARTIAL": 0,
+          "REFUSED": 0
+        },
+        "INCORRECT": {
+          "CORRECT": 0,
+          "INCORRECT": 0,
+          "PARTIAL": 1,
+          "REFUSED": 0
+        },
+        "PARTIAL": {
+          "CORRECT": 0,
+          "INCORRECT": 0,
+          "PARTIAL": 0,
+          "REFUSED": 0
+        },
+        "REFUSED": {
+          "CORRECT": 0,
+          "INCORRECT": 0,
+          "PARTIAL": 0,
+          "REFUSED": 1
+        }
+      },
+      "per_label": {
+        "CORRECT": {
+          "support": 7,
+          "judge_precision": 1.0,
+          "judge_recall": 1.0,
+          "f1": 1.0
+        },
+        "INCORRECT": {
+          "support": 1,
+          "judge_precision": 0.0,
+          "judge_recall": 0.0,
+          "f1": 0.0
+        },
+        "PARTIAL": {
+          "support": 0,
+          "judge_precision": 0.0,
+          "judge_recall": 0.0,
+          "f1": 0.0
+        },
+        "REFUSED": {
+          "support": 1,
+          "judge_precision": 1.0,
+          "judge_recall": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    "holdout": {
+      "split": "holdout",
+      "n": 9,
+      "raw_agreement": 1.0,
+      "cohens_kappa": 1.0,
+      "raw_ci": [
+        1.0,
+        1.0
+      ],
+      "kappa_ci": [
+        1.0,
+        1.0
+      ],
+      "labels": [
+        "CORRECT",
+        "REFUSED"
+      ],
+      "confusion": {
+        "CORRECT": {
+          "CORRECT": 8,
+          "REFUSED": 0
+        },
+        "REFUSED": {
+          "CORRECT": 0,
+          "REFUSED": 1
+        }
+      },
+      "per_label": {
+        "CORRECT": {
+          "support": 8,
+          "judge_precision": 1.0,
+          "judge_recall": 1.0,
+          "f1": 1.0
+        },
+        "REFUSED": {
+          "support": 1,
+          "judge_precision": 1.0,
+          "judge_recall": 1.0,
+          "f1": 1.0
+        }
+      }
+    }
+  },
+  "inter_judge_agreement": {
+    "split": "cross_vs_baseline",
+    "n": 18,
+    "raw_agreement": 0.9444,
+    "cohens_kappa": 0.8349,
+    "raw_ci": [
+      0.8333,
+      1.0
+    ],
+    "kappa_ci": [
+      0.0,
+      1.0
+    ],
+    "labels": [
+      "CORRECT",
+      "INCORRECT",
+      "PARTIAL",
+      "REFUSED"
+    ],
+    "confusion": {
+      "CORRECT": {
+        "CORRECT": 14,
+        "INCORRECT": 0,
+        "PARTIAL": 0,
+        "REFUSED": 0
+      },
+      "INCORRECT": {
+        "CORRECT": 1,
+        "INCORRECT": 0,
+        "PARTIAL": 0,
+        "REFUSED": 0
+      },
+      "PARTIAL": {
+        "CORRECT": 0,
+        "INCORRECT": 0,
+        "PARTIAL": 1,
+        "REFUSED": 0
+      },
+      "REFUSED": {
+        "CORRECT": 0,
+        "INCORRECT": 0,
+        "PARTIAL": 0,
+        "REFUSED": 2
+      }
+    },
+    "per_label": {
+      "CORRECT": {
+        "support": 14,
+        "judge_precision": 0.933,
+        "judge_recall": 1.0,
+        "f1": 0.966
+      },
+      "INCORRECT": {
+        "support": 1,
+        "judge_precision": 0.0,
+        "judge_recall": 0.0,
+        "f1": 0.0
+      },
+      "PARTIAL": {
+        "support": 1,
+        "judge_precision": 1.0,
+        "judge_recall": 1.0,
+        "f1": 1.0
+      },
+      "REFUSED": {
+        "support": 2,
+        "judge_precision": 1.0,
+        "judge_recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "cost": {
+    "n": 18,
+    "cache_hit_rate": 0.944,
+    "input_tokens": 18446,
+    "output_tokens": 934,
+    "cost_usd": 0.000162,
+    "cost_usd_list": 0.003327,
+    "cost_per_call_list": 0.000185,
+    "latency_p50_ms": 3989.0,
+    "latency_p95_ms": 3989.0
+  }
+}

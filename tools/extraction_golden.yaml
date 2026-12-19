@@ -1,0 +1,268 @@
+# Extraction golden set for TICKER.
+#
+# Every fact below was read off the rendered PDF page by eye, NOT copied from
+# any pipeline output. It exists to answer one question about the extractor and
+# nothing else: when the extractor emits a row label, is the number sitting next
+# to it the number that sits next to it on the page?
+#
+# Two metrics are scored per fact:
+#   presence - the value string appears somewhere in the doc's extracted text.
+#              A weak test: the digits are almost always present, just misfiled.
+#   binding  - the label and the value co-occur inside one emitted segment AND
+#              no competing value from the same row lands between them.
+#              This is the metric core-14 failed.
+#
+# `distractor` is the value the label was WRONGLY bound to in the old pipeline
+# (usually the prior-year column). If binding picks the distractor, that is
+# scored as a bind_error, which is strictly worse than a miss: a miss refuses,
+# a bind_error answers confidently and wrongly.
+
+reliance_annual_mdna:
+  path: reliance_annual_mdna.pdf
+  facts:
+    # --- 10-Year Financial Highlights, printed p6 (PDF p2, left half) --------
+    - label: "Value of Sales and Services"
+      period: "FY 2025-26"
+      value: "11,75,919"
+      distractor: "10,71,174"
+      kind: table
+    - label: "Total Income"
+      period: "FY 2025-26"
+      value: "11,04,637"
+      distractor: "9,98,114"
+      kind: table
+    - label: "Depreciation and Amortisation"
+      period: "FY 2025-26"
+      value: "57,688"
+      distractor: "53,136"
+      kind: table
+    - label: "Profit for the Year"
+      period: "FY 2025-26"
+      value: "95,754"
+      distractor: "81,309"
+      kind: table
+    - label: "Net Worth"
+      period: "FY 2025-26"
+      value: "8,67,828"
+      distractor: "7,95,069"
+      kind: table
+    - label: "Total Assets"
+      period: "FY 2025-26"
+      value: "21,78,140"
+      distractor: "19,50,121"
+      kind: table
+    # --- Key Indicators, printed p6 — this block contains core-14 -----------
+    - label: "Earnings Per Share"
+      period: "FY 2025-26"
+      value: "59.7"
+      distractor: "51.5"
+      kind: table
+    - label: "Turnover Per Share"
+      period: "FY 2025-26"
+      value: "868.9"
+      distractor: "791.6"
+      kind: table
+    - label: "Book Value Per Share"      # core-14: model answered 623.1
+      period: "FY 2025-26"
+      value: "668.0"
+      distractor: "623.1"
+      kind: table
+    - label: "EBITDA/Gross Turnover"
+      period: "FY 2025-26"
+      value: "17.7"
+      distractor: "17.1"
+      kind: table
+    - label: "Net Profit Margin"
+      period: "FY 2025-26"
+      value: "8.1"
+      distractor: "7.6"
+      kind: table
+    - label: "RONW"
+      period: "FY 2025-26"
+      value: "14.7"
+      distractor: "14.6"
+      kind: table
+    - label: "ROCE"
+      period: "FY 2025-26"
+      value: "11.0"
+      distractor: "11.3"
+      kind: table
+    # --- MD&A prose, printed p7 (PDF p2, right half, 3 columns) -------------
+    - label: "Consolidated revenue grew"
+      value: "9.8%"
+      kind: prose
+    - label: "Net debt stood at"
+      value: "1,24,717"
+      kind: prose
+    - label: "Gross debt as on March 31, 2026"
+      value: "3,74,421"
+      kind: prose
+    - label: "capital expenditure for FY 2025-26"
+      value: "1,44,271"
+      distractor: "1,31,107"
+      kind: prose
+    - label: "Standalone revenue for RIL"
+      value: "5,46,852"
+      kind: prose
+    # --- printed p8-9 (PDF p3) ---------------------------------------------
+    - label: "Debt Service Coverage Ratio increased from"
+      value: "2.06"
+      kind: prose
+    - label: "Interest Coverage Ratio increased from"
+      value: "5.59"
+      kind: prose
+    - label: "Reliance Retail recorded Gross Revenue"
+      value: "3,71,085"
+      kind: prose
+    # --- Retail financials table, printed p10 (PDF p4) ---------------------
+    - label: "Revenue from Operations"
+      period: "FY 2025-26"
+      value: "3,28,202"
+      distractor: "2,91,043"
+      kind: table
+    - label: "EBITDA margin"
+      period: "FY 2025-26"
+      value: "8.2%"
+      distractor: "8.6%"
+      kind: table
+    # --- Digital Services table, printed p15 (PDF p6) ----------------------
+    - label: "Value of Sales and Services"
+      period: "FY 2025-26"
+      value: "1,76,164"
+      distractor: "1,54,119"
+      kind: table
+      page_hint: 6
+    # --- O2C table, printed p22 (PDF p10) ----------------------------------
+    - label: "Revenue"
+      period: "FY 2025-26"
+      value: "6,62,401"
+      distractor: "6,26,921"
+      kind: table
+      page_hint: 10
+    - label: "Gasoil"
+      period: "FY 2025-26"
+      value: "26.8"
+      distractor: "25.7"
+      kind: table
+      page_hint: 10
+    # --- Oil & Gas table, printed p25 (PDF p11) ----------------------------
+    - label: "KG D6 Gas"
+      period: "FY 2025-26"
+      value: "9.81"
+      distractor: "9.65"
+      kind: table
+      page_hint: 11
+
+kotak_annual_mdna:
+  path: kotak_annual_mdna.pdf
+  facts:
+    # --- BANK STANDALONE KEY RATIOS, printed p281 — source of core-16 ------
+    - label: "Cost of Funds"
+      period: "FY 2025-26"
+      value: "4.67%"
+      distractor: "5.10%"
+      kind: table
+    - label: "Net Interest Margin"
+      period: "FY 2025-26"
+      value: "4.60%"
+      distractor: "4.96%"
+      kind: table
+    - label: "Cost-to-Income Ratio"
+      period: "FY 2025-26"
+      value: "47.00%"
+      distractor: "47.17%"
+      kind: table
+    - label: "CASA Ratio"
+      period: "FY 2025-26"
+      value: "43.27%"
+      distractor: "42.96%"
+      kind: table
+    - label: "Provision Coverage Ratio"
+      period: "FY 2025-26"
+      value: "80.49%"
+      distractor: "80.38%"
+      kind: table
+    # --- CONSOLIDATED HIGHLIGHTS, printed p279 -----------------------------
+    - label: "Total Income"
+      period: "FY 2025-26"
+      value: "107,947.59"
+      distractor: "106,902.24"
+      kind: table
+    - label: "Book Value Per Equity Share"
+      period: "FY 2025-26"
+      value: "182.09"
+      distractor: "158.33"
+      kind: table
+    - label: "Capital Adequacy Ratio (CAR)"
+      period: "FY 2025-26"
+      value: "22.97%"
+      distractor: "23.31%"
+      kind: table
+    # --- P&L synopsis, printed p282 ----------------------------------------
+    - label: "Net Interest Income"
+      period: "FY 2025-26"
+      value: "30,010.07"
+      distractor: "28,341.78"
+      kind: table
+    - label: "Employee Cost"
+      period: "FY 2025-26"
+      value: "8,351.67"
+      distractor: "7,880.63"
+      kind: table
+    # --- prose ------------------------------------------------------------
+    - label: "Book value per share increased"
+      value: "15.01%"
+      kind: prose
+    - label: "Total deposits grew"
+      value: "14.71%"
+      kind: prose
+    - label: "Gross NPA declined to"
+      value: "6,017.81"
+      kind: prose
+
+kotakQ3:
+  path: kotakQ3.pdf
+  facts:
+    # Control document. The current pipeline handles this one correctly and the
+    # fix must not regress it — a column splitter that fires on the speaker
+    # label column would tear "Devang Gheewalla:" off its own paragraph.
+    - label: "NIM for the quarter remained at"
+      value: "4.54%"
+      kind: prose
+    - label: "Cost of funds reduced by 16 bps during Q3 at"
+      value: "4.54%"
+      kind: prose
+    - label: "Credit cost for Q3 reduced to"
+      value: "63 bps"
+      kind: prose
+    - label: "CASA ratio at 31st"
+      value: "41.3%"
+      kind: prose
+    - label: "Gross NPA at"
+      value: "1.30%"
+      kind: prose
+    - label: "consolidated profit after tax is INR"
+      value: "4,900"
+      kind: prose
+    - label: "subsidiaries reported profit of INR"
+      value: "1,453"
+      kind: prose
+    - label: "The total SME book grew 17% year-on-year to INR"
+      value: "1.16"
+      kind: prose
+    - label: "book value per share grew 15% year-on-year to INR"
+      value: "176"
+      kind: prose
+    - label: "Slippages for"
+      value: "1,600"
+      kind: prose
+
+# Speaker-attribution control: these must survive column splitting intact.
+speaker_checks:
+  kotakQ3:
+    - speaker: "Devang Gheewalla"
+      must_follow: "Thank you, Ashok. Good evening, friends"
+    - speaker: "Ashok Vaswani"
+      must_follow: "Thank you. Thank you so much, operator"
+    - speaker: "Manish Kothari"
+      must_follow: "Thank you, Vyomesh"

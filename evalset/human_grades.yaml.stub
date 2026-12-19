@@ -1,0 +1,21 @@
+# Human grades. Written WITHOUT looking at the judge's labels.
+# Labels: CORRECT | PARTIAL | INCORRECT | REFUSED
+grades:
+  core-01: 
+  core-02: 
+  core-03: 
+  core-04: 
+  core-05: 
+  core-06: 
+  core-07: 
+  core-08: 
+  core-09: 
+  core-10: 
+  core-11: 
+  core-12: 
+  core-13: 
+  core-14: 
+  core-15: 
+  core-16: 
+  core-17: 
+  core-18: 

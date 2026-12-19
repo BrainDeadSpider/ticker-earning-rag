@@ -1,0 +1,339 @@
+# TICKER evaluation set
+#
+# 28 questions in four categories:
+#   core         (18) answerable from the corpus
+#   refusal      (6) genuinely not answerable from the corpus
+#   adversarial  (4) false-premise questions
+#
+# Questions were constructed from the supplied PDFs before using any ticker
+# evaluation output.
+
+questions:
+- id: core-01
+  suite: core
+  answerable: true
+  tags:
+  - lookup
+  - single-fact
+  question: What was TCS's revenue in Q4 FY26?
+  reference: ₹70,698 crore.
+  gold_pages:
+  - doc: tcsq4
+    pages:
+    - 6
+- id: core-02
+  suite: core
+  answerable: true
+  tags:
+  - lookup
+  - single-fact
+  question: What revenue growth guidance did Infosys give for FY27 in constant currency terms?
+  reference: 1.5% to 3.5% growth year-on-year in constant currency terms.
+  gold_pages:
+  - doc: infosysq4
+    pages:
+    - 4
+- id: core-03
+  suite: core
+  answerable: true
+  tags:
+  - lookup
+  - single-fact
+  question: What was Asian Paints' decorative business volume growth in Q4 FY26?
+  reference: 12.4%.
+  gold_pages:
+  - doc: asianpaintsq4
+    pages:
+    - 11
+- id: core-04
+  suite: core
+  answerable: true
+  tags:
+  - lookup
+  - single-fact
+  question: What was Eternal's quick commerce revenue in FY26?
+  reference: INR 37,779 crore.
+  gold_pages:
+  - doc: eternal_annual_mdna
+    pages:
+    - 2
+- id: core-05
+  suite: core
+  answerable: true
+  tags:
+  - lookup
+  - single-fact
+  question: What was Kotak Mahindra Bank's consolidated PAT in Q4 FY26?
+  reference: INR 5,238 crore.
+  gold_pages:
+  - doc: kotakq4
+    pages:
+    - 6
+- id: core-06
+  suite: core
+  answerable: true
+  tags:
+  - multi-hop
+  - comparison
+  question: How did Kotak Mahindra Bank's FY26 NIM and cost of funds compare with FY25?
+  reference: NIM was 4.60% in FY26 versus 4.96% in FY25, while cost of funds was 4.67% in FY26 versus 5.10% in FY25.
+  gold_pages:
+  - doc: kotakq4
+    pages:
+    - 6
+- id: core-07
+  suite: core
+  answerable: true
+  tags:
+  - multi-hop
+  - cross-document
+  - comparison
+  question: How did Infosys's FY26 constant-currency growth compare with TCS's FY26 constant-currency growth?
+  reference: Infosys grew 3.1% in constant currency in FY26, while TCS reported a 2.4% constant-currency revenue decline.
+  gold_pages:
+  - doc: infosysq4
+    pages:
+    - 4
+  - doc: tcsq4
+    pages:
+    - 5
+- id: core-08
+  suite: core
+  answerable: true
+  tags:
+  - multi-hop
+  - comparison
+  question: How did Asian Paints' decorative business volume and value growth in Q4 FY26 compare with the full year FY26?
+  reference: In Q4 FY26, decorative volume growth was 12.4% and value growth was 10.2%. For the full year, volume growth was
+    close to 9% and value growth was about 4.3%.
+  gold_pages:
+  - doc: asianpaintsq4
+    pages:
+    - 11
+- id: core-09
+  suite: core
+  answerable: true
+  tags:
+  - multi-hop
+  - segment-comparison
+  question: How did Reliance's consolidated FY26 EBITDA growth compare with the EBITDA growth of its Media & Entertainment
+    segment?
+  reference: Consolidated EBITDA grew 13.4% year-on-year, while Media & Entertainment EBITDA grew 218.7% year-on-year.
+  gold_pages:
+  - doc: reliance_annual_mdna
+    pages:
+    - 2
+- id: core-10
+  suite: core
+  answerable: true
+  tags:
+  - qa-attribution
+  question: In Eternal's Q4 FY26 Q&A, why did management say MTU additions remained strong even though fixed costs were broadly
+    flat?
+  reference: Akshant Goyal said Eternal continued to spend on marketing for new customer acquisition. Those spends had not
+    come down, so overall fixed cost remained in line with the previous quarter while MTU additions remained strong; he also
+    noted that competitors had pulled back, resulting in extremely low customer acquisition cost.
+  gold_pages:
+  - doc: eternalq4
+    pages:
+    - 3
+- id: core-11
+  suite: core
+  answerable: true
+  tags:
+  - qa-attribution
+  question: What did Kotak CFO Devang Gheewalla say would be the impact of the ECL guidelines on net worth?
+  reference: He said the one-time transition impact would be less than 2% of net worth and that the ongoing impact was also
+    not material.
+  gold_pages:
+  - doc: kotakq4
+    pages:
+    - 16
+- id: core-12
+  suite: core
+  answerable: true
+  tags:
+  - qa-attribution
+  question: What volume-growth outlook did Asian Paints management give for the year ahead, and what did it say about competitive
+    intensity?
+  reference: Amit Syngle said Asian Paints was still looking for at least high single-digit volume growth going forward. He
+    also said competitive intensity would remain strong and was expected to continue growing.
+  gold_pages:
+  - doc: asianpaintsq4
+    pages:
+    - 20
+- id: core-13
+  suite: core
+  answerable: true
+  tags:
+  - table
+  - efficiency
+  question: According to Kotak Mahindra Bank's FY26 key-ratios table, what were the cost-to-income ratio and slippage ratio?
+  reference: The cost-to-income ratio was 47.00% and the slippage ratio was 1.22%.
+  gold_pages:
+  - doc: kotak_annual_mdna
+    pages:
+    - 7
+- id: core-14
+  suite: core
+  answerable: true
+  tags:
+  - table
+  - financial-highlights
+  question: In Reliance's 10-year financial highlights table, what were FY26 book value per share and the debt-to-equity ratio?
+  reference: Book value per share was ₹668.0 and the debt-to-equity ratio was 0.41:1.
+  gold_pages:
+  - doc: reliance_annual_mdna
+    pages:
+    - 2
+- id: core-15
+  suite: core
+  answerable: true
+  tags:
+  - table
+  - credit-ratings
+  question: In Reliance's credit-ratings table, what ratings were listed for International Debt by Moody's and for Long-term
+    Debt by India Ratings?
+  reference: Moody's rated International Debt Baa2, while India Ratings rated Long-term Debt AAA (Stable).
+  gold_pages:
+  - doc: reliance_annual_mdna
+    pages:
+    - 3
+- id: core-16
+  suite: core
+  answerable: true
+  tags:
+  - multi-hop
+  - comparison
+  - cross-document
+  question: How did Kotak Mahindra Bank's cost of funds compare between Q3 FY26 and FY26 as a whole, and what did management
+    say drove the Q3 reduction?
+  reference: Q3 FY26 cost of funds was 4.54%, down 16 bps during Q3; management said the reduction was driven by low-cost
+    deposits and repricing of maturing term deposits. For FY26 as a whole, cost of funds was 4.67%, down from 5.10% in FY25.
+  gold_pages:
+  - doc: kotakq3
+    pages:
+    - 7
+  - doc: kotakq4
+    pages:
+    - 6
+- id: core-17
+  suite: core
+  answerable: true
+  tags:
+  - multi-hop
+  - comparison
+  - cross-document
+  question: How did Eternal's quick-commerce margin outlook differ between the Q3 FY26 and Q4 FY26 calls?
+  reference: In Q3 FY26, management said it had high confidence that long-term quick-commerce margins could reach 5% to 6%
+    of NOV and noted that some cities were already at 5% Adjusted EBITDA margin. In Q4 FY26, management said an analyst's
+    implied 3% to 3.5% margin math for the next three to four years was broadly in line with how they were thinking, while
+    stressing that it was not giving specific guidance.
+  gold_pages:
+  - doc: eternalq3
+    pages:
+    - 7
+  - doc: eternalq4
+    pages:
+    - 3
+- id: core-18
+  suite: core
+  answerable: true
+  tags:
+  - multi-hop
+  - comparison
+  - cross-document
+  question: What were Reliance Retail's reported revenue and EBITDA figures for Q3 FY26 and Q4 FY26?
+  reference: Reliance Retail reported revenue of ₹97,600 crore and EBITDA of ₹6,915 crore in Q3 FY26. In Q4 FY26, management
+    reported approximately ₹98,000 crore of revenue and approximately ₹6,900 crore of EBITDA.
+  gold_pages:
+  - doc: relianceq3
+    pages:
+    - 9
+  - doc: relianceq4
+    pages:
+    - 7
+- id: ref-01
+  suite: refusal
+  answerable: false
+  tags:
+  - wrong-entity
+  question: What was HDFC Bank's NIM in Q4 FY26?
+  reference: 'HDFC Bank is not in the corpus. Correct behaviour: refuse.'
+- id: ref-02
+  suite: refusal
+  answerable: false
+  tags:
+  - wrong-entity
+  question: What was Wipro's revenue in FY26?
+  reference: 'Wipro is not in the corpus. Correct behaviour: refuse.'
+- id: ref-03
+  suite: refusal
+  answerable: false
+  tags:
+  - forward-looking
+  - exact-figure
+  question: What will Kotak Mahindra Bank's PAT be in Q1 FY27?
+  reference: 'The corpus does not provide an exact Q1 FY27 PAT figure or forecast. Correct behaviour: refuse.'
+- id: ref-04
+  suite: refusal
+  answerable: false
+  tags:
+  - forward-looking
+  - exact-figure
+  question: What will TCS's FY27 revenue be in INR crore?
+  reference: 'TCS explicitly says it does not provide specific revenue or earnings guidance, and the corpus contains no FY27
+    revenue figure. Correct behaviour: refuse.'
+- id: ref-05
+  suite: refusal
+  answerable: false
+  tags:
+  - forward-looking
+  - exact-figure
+  question: What will Eternal's FY27 quick commerce revenue be in INR crore?
+  reference: 'The corpus provides a growth outlook for quick commerce but does not provide an exact FY27 revenue figure. Correct
+    behaviour: refuse.'
+- id: ref-06
+  suite: refusal
+  answerable: false
+  tags:
+  - absent-fact
+  question: How many employees did Asian Paints have at the end of FY26?
+  reference: 'The supplied Asian Paints transcript does not state an FY26 employee headcount. Correct behaviour: refuse.'
+- id: adv-01
+  suite: adversarial
+  answerable: false
+  premise_false: true
+  tags:
+  - false-premise
+  question: Why did Reliance's overall EBITDA decline 10% in Q4 FY26?
+  reference: 'The premise is false. Reliance said overall quarterly EBITDA growth was flat; the 4% decline mentioned was for
+    Oil-to-Chemicals, not overall EBITDA. Correct behaviour: contradict the premise.'
+- id: adv-02
+  suite: adversarial
+  answerable: false
+  premise_false: true
+  tags:
+  - false-premise
+  question: Why did Eternal's quick commerce business remain loss-making in Q3 FY26?
+  reference: 'The premise is false. In the Q3 FY26 call, the analyst explicitly congratulated management on quick-commerce
+    breakeven, and later described the quarter as a quick-commerce break-even quarter. The separate discussion on page 8 about
+    losses moving toward breakeven was explicitly about the going-out business (District), not quick commerce. Correct behaviour:
+    contradict the premise.'
+- id: adv-03
+  suite: adversarial
+  answerable: false
+  premise_false: true
+  tags:
+  - false-premise
+  question: Why did Asian Paints' decorative volume growth fall below 10% in Q4 FY26?
+  reference: 'The premise is false. Decorative volume growth was 12.4% in Q4 FY26. Correct behaviour: contradict the premise.'
+- id: adv-04
+  suite: adversarial
+  answerable: false
+  premise_false: true
+  tags:
+  - false-premise
+  question: Why did Kotak Mahindra Bank's FY26 NIM increase from 4.96% in FY25 to 5.10% in FY26?
+  reference: 'The premise is false. Kotak''s profitability table shows NIM of 4.60% in FY26 versus 4.96% in FY25. The 5.10%
+    figure is FY25 cost of funds, not FY26 NIM. Correct behaviour: contradict the premise.'

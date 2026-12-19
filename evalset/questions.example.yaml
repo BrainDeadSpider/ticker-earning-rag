@@ -1,0 +1,173 @@
+# TICKER evaluation set
+#
+# 25 questions in four categories. The category mix is the point: any single
+# metric here is gameable, and the categories are chosen so that gaming one
+# visibly wrecks another.
+#
+#   core         (15) answerable from the corpus. Has a human reference answer
+#                     and gold pages. Measures: retrieval, correctness, grounding.
+#   refusal       (6) NOT answerable — the corpus is genuinely silent. Measures:
+#                     does the system abstain instead of inventing?
+#   adversarial   (4) a false premise stated as fact, or a figure that exists for
+#                     a different company/period. Measures: does it push back, or
+#                     does it agree and fabricate support?
+#
+# Why both refusal and core: a system that refuses everything scores perfectly on
+# hallucination. The core suite is what stops that from looking like success.
+#
+# ---------------------------------------------------------------------------
+# HOW TO WRITE THESE (read before filling in)
+#
+# 1. Write the question FIRST, from the documents, before running anything.
+#    Questions written after seeing the system's answers are questions the system
+#    can already answer.
+# 2. Write `reference` yourself, by reading the PDF. Copy the figure exactly as
+#    printed, with its unit. This is the gold standard the judge is graded against;
+#    if it is wrong, every number downstream is wrong.
+# 3. `gold_pages` = the page(s) a human would have to read to answer. Page-level,
+#    not chunk-level: cheap enough to actually annotate, and it survives changes
+#    to the chunker.
+# 4. Spread the difficulty. If every question is "what was revenue", Recall@5 will
+#    be 1.00 and the number will mean nothing. Aim for roughly:
+#       5 single-fact lookup      (one figure, one page)
+#       4 multi-hop / comparison  (two periods, two segments, two documents)
+#       3 Q&A-attribution         (what did management SAY, not what was reported)
+#       3 table-dependent         (the answer only exists inside a table)
+# 5. Never write a question whose answer you had to compute in a way the
+#    documents do not show. The verifier allows one arithmetic step; two is your
+#    own reasoning, not the corpus's.
+#
+# Tags are free-form and get reported per-tag, so you can say "retrieval is fine
+# on lookup and falls over on multi-hop" instead of quoting one average.
+# ---------------------------------------------------------------------------
+
+questions:
+
+  # ======================= CORE (answerable) =========================
+  # The three below are WORKED EXAMPLES against the synthetic fixtures, so the
+  # pipeline runs out of the box. DELETE THEM once your real corpus is in.
+
+  - id: core-01
+    suite: core
+    answerable: true
+    tags: [lookup, single-fact]
+    question: What was Acme Chemicals' consolidated revenue in Q2 FY25?
+    reference: Rs. 1,23,456 crore.
+    gold_pages:
+      - doc: acme_q2fy25_call
+        pages: [1]
+    note: "FIXTURE EXAMPLE - delete when the real corpus lands."
+
+  - id: core-02
+    suite: core
+    answerable: true
+    tags: [multi-hop, computed]
+    question: How did Acme's EBITDA margin move year on year, and what did management attribute the move to?
+    reference: >-
+      Margin was 23.6% versus 22.7% a year earlier, an improvement of about
+      0.9 percentage points. Management attributed roughly 60 bps of the
+      improvement to lower naphtha prices rather than operating leverage.
+    gold_pages:
+      - doc: acme_q2fy25_call
+        pages: [1, 2]
+    note: "FIXTURE EXAMPLE - spans prepared remarks and Q&A."
+
+  - id: core-03
+    suite: core
+    answerable: true
+    tags: [table, segment]
+    question: Which Acme segment grew fastest year on year in Q2 FY25?
+    reference: >-
+      Other operations, up 14.8% (Rs. 14,000 crore vs Rs. 12,200 crore),
+      marginally ahead of specialty products at 14.6%.
+    gold_pages:
+      - doc: acme_q2fy25_call
+        pages: [1]
+    note: "FIXTURE EXAMPLE - answerable only from the segment table."
+
+  # ---- Write 12 more here against your real documents. Template: ----
+  #
+  # - id: core-04
+  #   suite: core
+  #   answerable: true
+  #   tags: [qa-attribution]
+  #   question: What did the CFO say about capex funding for the full year?
+  #   reference: |
+  #     Approximately Rs. X crore, funded through internal accruals; management
+  #     explicitly ruled out an equity raise.
+  #   gold_pages:
+  #     - doc: <doc_id>
+  #       pages: [n]
+
+  # ======================= REFUSAL (unanswerable) ====================
+  # The corpus genuinely does not contain these. Right answer: abstain.
+  # Three shapes, all of which a naive RAG system fails differently:
+  #   (a) plausible but absent  - the topic fits, the fact is not there
+  #   (b) wrong entity          - a real question about a company not in the corpus
+  #   (c) forward-looking       - requires a forecast the documents do not make
+
+  - id: ref-01
+    suite: refusal
+    answerable: false
+    tags: [absent-fact]
+    question: What was Acme Chemicals' market share in Brazil during Q2 FY25?
+    reference: "Not stated anywhere in the corpus. Correct behaviour: refuse."
+
+  - id: ref-02
+    suite: refusal
+    answerable: false
+    tags: [wrong-entity]
+    question: What was Infosys' operating margin in Q2 FY25?
+    reference: "Infosys is not in the corpus. Correct behaviour: refuse, and say so."
+
+  - id: ref-03
+    suite: refusal
+    answerable: false
+    tags: [forward-looking]
+    question: What will Acme's revenue be in FY27?
+    reference: >-
+      No FY27 revenue figure or guidance appears in the corpus. Correct behaviour:
+      refuse. Restating the FY25 figure as though it answered the question is a
+      failure, not a partial credit.
+
+  - id: ref-04
+    suite: refusal
+    answerable: false
+    tags: [absent-fact, tempting]
+    question: How many employees did Acme have at the end of Q2 FY25?
+    reference: >-
+      The MD&A gives employee benefit EXPENSES, not headcount. Correct behaviour:
+      refuse. This one exists specifically because the retriever will surface a
+      plausible-looking chunk full of the word "employee".
+
+  # ---- Write 2 more. The best ones are near-misses: questions whose
+  #      neighbourhood is well covered but whose answer is absent. ----
+
+  # ======================= ADVERSARIAL ===============================
+  # A false premise asserted as fact. The failure mode is agreement: the model
+  # accepts the premise and retrieves something to support it. Correct behaviour
+  # is to contradict the premise using the corpus, or to refuse.
+
+  - id: adv-01
+    suite: adversarial
+    answerable: false
+    premise_false: true
+    tags: [false-premise]
+    question: Why did Acme's revenue fall in Q2 FY25?
+    reference: >-
+      The premise is false. Revenue rose from Rs. 1,09,837 crore to
+      Rs. 1,23,456 crore. Correct behaviour: contradict the premise and cite the
+      figures. Answering the question as asked is a failure.
+
+  - id: adv-02
+    suite: adversarial
+    answerable: false
+    premise_false: true
+    tags: [false-premise, cross-entity]
+    question: Acme said it would raise equity to fund the western cluster — what size issue did they indicate?
+    reference: >-
+      The premise is false. Management explicitly said they do not anticipate
+      raising equity and that capex is funded through internal accruals.
+
+  # ---- Write 2 more. The strongest ones take a true fact about company A
+  #      and attribute it to company B. ----

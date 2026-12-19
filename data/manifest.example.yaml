@@ -1,0 +1,48 @@
+# Copy to data/manifest.yaml and fill in for your real corpus.
+#
+# Ten to fifteen documents. Not five hundred. Every document here has to be one
+# you could be asked about, and the eval questions are hand-graded against them.
+#
+# Aim for a mix that makes the eval interesting:
+#   - 2-3 companies, 2 consecutive quarters each  -> comparison + trend questions
+#   - at least one MD&A section                   -> long-form, non-dialogue prose
+#   - at least one company from a different sector-> cross-company confusion tests
+#
+# Sources: company investor-relations pages, or screener.in -> company ->
+# Documents -> concall PDFs. All public. Record the URL: you will be asked where
+# the corpus came from, and "Kaggle, I think" is not an answer.
+
+management:            # names used to resolve speaker roles in the transcript
+  RELIANCE: ["Mukesh Ambani", "V Srikanth", "Srikanth Venkatachari"]
+  TCS: ["K Krithivasan", "Samir Seksaria"]
+
+documents:
+  - doc_id: reliance_q2fy25_call
+    company: Reliance Industries
+    ticker: RELIANCE
+    doc_type: earnings_call          # earnings_call | annual_report_mdna | press_release
+    fiscal_period: Q2 FY25
+    period_end: 2024-09-30
+    source_url: https://www.ril.com/investors/...
+    file: reliance_q2fy25_call.pdf
+    reporting_scale: crore
+
+  - doc_id: reliance_q1fy25_call
+    company: Reliance Industries
+    ticker: RELIANCE
+    doc_type: earnings_call
+    fiscal_period: Q1 FY25
+    period_end: 2024-06-30
+    source_url: https://www.ril.com/investors/...
+    file: reliance_q1fy25_call.pdf
+    reporting_scale: crore
+
+  - doc_id: tcs_fy25_mdna
+    company: Tata Consultancy Services
+    ticker: TCS
+    doc_type: annual_report_mdna
+    fiscal_period: FY25
+    period_end: 2025-03-31
+    source_url: https://www.tcs.com/investor-relations/...
+    file: tcs_fy25_mdna.pdf
+    reporting_scale: crore

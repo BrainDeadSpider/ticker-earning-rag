@@ -1,0 +1,33 @@
+management:
+  ACME:
+  - Rohan Malhotra
+  BORL:
+  - Rohan Malhotra
+documents:
+- doc_id: acme_q2fy25_call
+  company: Acme Chemicals Limited
+  ticker: ACME
+  doc_type: earnings_call
+  fiscal_period: Q2 FY25
+  period_end: '2024-09-30'
+  source_url: synthetic://fixture
+  file: acme_q2fy25_call.pdf
+  reporting_scale: crore
+- doc_id: borl_q2fy25_call
+  company: Borealis Retail Limited
+  ticker: BORL
+  doc_type: earnings_call
+  fiscal_period: Q2 FY25
+  period_end: '2024-09-30'
+  source_url: synthetic://fixture
+  file: borealis_q2fy25_call.pdf
+  reporting_scale: crore
+- doc_id: acme_fy25_mdna
+  company: Acme Chemicals Limited
+  ticker: ACME
+  doc_type: annual_report_mdna
+  fiscal_period: FY25
+  period_end: '2025-03-31'
+  source_url: synthetic://fixture
+  file: acme_fy25_mdna.pdf
+  reporting_scale: crore

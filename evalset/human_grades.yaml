@@ -1,0 +1,25 @@
+# Human grades. Written WITHOUT looking at the judge's labels.
+# Labels: CORRECT | PARTIAL | INCORRECT | REFUSED
+#
+# Rubric decision:
+# A substantively correct answer is graded CORRECT even if its citation is insufficient.
+# Grounding/citation quality is evaluated separately in the grounding section.
+grades:
+  core-01: REFUSED
+  core-02: CORRECT
+  core-03: CORRECT
+  core-04: CORRECT
+  core-05: CORRECT
+  core-06: CORRECT
+  core-07: REFUSED
+  core-08: CORRECT
+  core-09: CORRECT
+  core-10: CORRECT
+  core-11: CORRECT
+  core-12: CORRECT
+  core-13: CORRECT
+  core-14: CORRECT
+  core-15: CORRECT
+  core-16: CORRECT
+  core-17: INCORRECT
+  core-18: CORRECT

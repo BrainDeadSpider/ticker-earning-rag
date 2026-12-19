@@ -1,0 +1,69 @@
+# Every setting that can change a reported number. The run manifest records this
+# file's contents, so a table in reports/REPORT.md is traceable to the config
+# that produced it.
+
+paths:
+  raw: data/raw
+  manifest: data/manifest.yaml
+  processed: data/processed
+  index: data/index
+  reports: reports
+  cache: .cache/llm
+  evalset: evalset
+
+chunking:
+  target_tokens: 420      # ~1.7 kB: one speaker turn, or a question plus its answer
+  max_tokens: 700         # hard ceiling before a turn is split with overlap
+  overlap_tokens: 60
+  min_tokens: 130          # below this a chunk is a fragment and gets merged forward
+
+retrieval:
+  mode: hybrid            # bm25 | dense | hybrid
+  top_k: 8
+  pool: 30                # candidates per retriever before RRF
+  rrf_k: 60               # from the original RRF paper; ablation is flat 20-100
+  encoder: auto           # auto | st:BAAI/bge-small-en-v1.5 | tfidf-svd:256
+
+generation:
+  provider: openai        # anthropic | openai | mock
+  model: gpt-5.6-terra    # run `ticker models` to see exactly what your key can use
+  max_tokens: 3000        # reasoning models bill hidden reasoning against this;
+                          # the client doubles automatically if it is too small
+  temperature: 0.0        # reasoning models pin temperature to 1 and the client
+                          # drops it automatically. Reproducibility then comes
+                          # from the response cache, not from the sampler.
+
+judge:
+  # Deliberately NOT the generation model. A model grading its own output shares
+  # its own blind spots and inflates the score in a way calibration only partly
+  # corrects for. Leave `provider` empty to reuse the generation provider; set it
+  # to a different vendor if you have keys for both — a cross-vendor judge is the
+  # strongest answer to "isn't it grading itself?"
+  provider: ""            # "" = same as generation | anthropic | openai
+  model: gpt-5.6-sol
+  max_tokens: 1500
+  temperature: 0.0
+
+# ---------------------------------------------------------------------------
+# To run on Anthropic instead, swap the two blocks above for:
+#   generation: {provider: anthropic, model: claude-haiku-4-5-20251001, ...}
+#   judge:      {provider: "",        model: claude-sonnet-5, ...}
+# ---------------------------------------------------------------------------
+
+verification:
+  rel_tol: 1.0e-6             # float-noise floor only; precision drives tolerance
+  trailing_zero_rounding: true # "about Rs 15,000 crore" may ground 14,987
+  gate_policy: redact          # strict | redact | annotate
+  min_quote_words: 4
+
+prices:                     # USD per million tokens [input, output]
+  # Verify before quoting a cost figure anywhere: these move.
+  #   openai.com/api/pricing  |  claude.com/pricing
+  gpt-5.6-luna: [0.20, 1.20]
+  gpt-5.6-terra: [2.00, 12.00]
+  gpt-5.6-sol: [5.00, 30.00]
+  claude-haiku-4-5-20251001: [1.00, 5.00]
+  claude-sonnet-5: [2.00, 10.00]
+  claude-opus-5: [5.00, 25.00]
+
+seed: 7

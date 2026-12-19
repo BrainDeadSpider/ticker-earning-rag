@@ -1,0 +1,21 @@
+# core
+pdfplumber>=0.11
+pypdf>=4.0
+numpy>=1.26
+scipy>=1.11
+scikit-learn>=1.4
+pandas>=2.0
+PyYAML>=6.0
+rich>=13.0
+
+# generation - install whichever provider you have a key for
+# (skip both entirely to run with --provider mock)
+openai>=1.40
+anthropic>=0.40
+
+# dense retrieval (skip to fall back to the tfidf-svd encoder)
+sentence-transformers>=3.0
+
+# dev
+pytest>=8.0
+reportlab>=4.0

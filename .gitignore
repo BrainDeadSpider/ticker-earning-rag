@@ -1,0 +1,35 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.cache/
+.pytest_cache/
+*.egg-info/
+*.bak
+*.sweepbak
+*.zip
+
+# Raw filings & local rebuilt indexes (data/index/encoder.pkl is ~128 MB; rebuild with `make ingest && make index`)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/
+data/index/
+
+# Intermediate eval traces & model sweep scratch outputs
+reports/eval_runs/
+reports/context*.json
+reports/REPORT_gpt-*.md
+reports/answers.txt
+reports/triage.txt
+reports/grading_sheet.md
+answers.txt
+
+# Local study/interview notes (kept on disk, excluded from public repo)
+docs/CV_BULLETS.md
+docs/INTERVIEW.md
+docs/PLAYBOOK_A_TO_Z.md
+docs/NUMBERS.md
+docs/RUNBOOK.md
+docs/WINDOWS.md
+docs/MERGE_INTO_EXISTING_REPO.md
+docs/*_Interview_*.pdf
